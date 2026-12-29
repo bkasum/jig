@@ -11,7 +11,7 @@
 </script>
 
 <svelte:head>
-	<title>Jig, a reusable design system</title>
+	<title>Jig Design System</title>
 	<meta name="description" content="A reusable design system for Svelte, shadcn and GSAP. Hand it to a teammate or an agent and get the same result." />
 </svelte:head>
 

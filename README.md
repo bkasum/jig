@@ -1,8 +1,10 @@
-# Jig
+# Jig Design System
+
+**[jig-design-system.vercel.app](https://jig-design-system.vercel.app)**
 
 In a workshop, a jig is a reusable template. It guides the cut, so anyone you hand it to gets the same result, every time.
 
-This Jig does that for interfaces. It's a design system for Svelte, shadcn and GSAP that you copy into a project, hand to a teammate or an agent, and repeat. Color, shape and motion live in one CSS file, and a linter rejects anything that isn't in it.
+Jig does that for interfaces. It's a design system for Svelte, shadcn and GSAP that you copy into a project, hand to a teammate or an agent, and repeat. Color, shape and motion live in one CSS file, and a linter rejects anything that isn't in it.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/dark.png">
