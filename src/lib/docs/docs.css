@@ -1,0 +1,25 @@
+/* Behavior for this docs page only. Tokens live in routes/layout.css. */
+.sweep-line {
+	display: none;
+	position: fixed;
+	inset: 0 auto 0 0;
+	width: 2px;
+	background: var(--guide);
+	z-index: 100;
+	view-transition-name: sweep;
+}
+.sweeping .sweep-line {
+	display: block;
+}
+::view-transition-old(root),
+::view-transition-new(root) {
+	animation: none;
+	mix-blend-mode: normal;
+}
+::view-transition-group(sweep) {
+	animation: none;
+	z-index: 1;
+}
+.guides [data-slot]:not([data-stage] *) {
+	outline: 1px solid color-mix(in oklch, var(--guide) 70%, transparent);
+}

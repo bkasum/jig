@@ -1,0 +1,29 @@
+{
+	"$schema": "https://shadcn-svelte.com/schema/registry-item.json",
+	"name": "all",
+	"type": "registry:style",
+	"description": "Jig and every component.",
+	"registryDependencies": [
+		"https://raw.githubusercontent.com/bkasum/jig/main/registry/jig.json",
+		"https://raw.githubusercontent.com/bkasum/jig/main/registry/accordion.json",
+		"https://raw.githubusercontent.com/bkasum/jig/main/registry/avatar.json",
+		"https://raw.githubusercontent.com/bkasum/jig/main/registry/badge.json",
+		"https://raw.githubusercontent.com/bkasum/jig/main/registry/button.json",
+		"https://raw.githubusercontent.com/bkasum/jig/main/registry/card.json",
+		"https://raw.githubusercontent.com/bkasum/jig/main/registry/checkbox.json",
+		"https://raw.githubusercontent.com/bkasum/jig/main/registry/dialog.json",
+		"https://raw.githubusercontent.com/bkasum/jig/main/registry/dropdown-menu.json",
+		"https://raw.githubusercontent.com/bkasum/jig/main/registry/input.json",
+		"https://raw.githubusercontent.com/bkasum/jig/main/registry/label.json",
+		"https://raw.githubusercontent.com/bkasum/jig/main/registry/progress.json",
+		"https://raw.githubusercontent.com/bkasum/jig/main/registry/select.json",
+		"https://raw.githubusercontent.com/bkasum/jig/main/registry/separator.json",
+		"https://raw.githubusercontent.com/bkasum/jig/main/registry/slider.json",
+		"https://raw.githubusercontent.com/bkasum/jig/main/registry/sonner.json",
+		"https://raw.githubusercontent.com/bkasum/jig/main/registry/switch.json",
+		"https://raw.githubusercontent.com/bkasum/jig/main/registry/tabs.json",
+		"https://raw.githubusercontent.com/bkasum/jig/main/registry/toggle.json",
+		"https://raw.githubusercontent.com/bkasum/jig/main/registry/toggle-group.json",
+		"https://raw.githubusercontent.com/bkasum/jig/main/registry/tooltip.json"
+	]
+}
