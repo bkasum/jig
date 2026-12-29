@@ -25,6 +25,10 @@ test('flags every off-system value in a Svelte file and nothing else', async () 
 	]);
 });
 
+test('reads React the same way', async () => {
+	expect(await run('bad.tsx')).toEqual(['5 no-arbitrary-value', '5 no-palette-class', '5 no-raw-color', '5 no-raw-motion']);
+});
+
 test('checks stylesheets and skips comments', async () => {
 	expect(await run('bad.css')).toEqual(['3 no-raw-color']);
 });

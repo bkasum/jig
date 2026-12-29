@@ -2,11 +2,20 @@
 // and reports whatever core.js finds in them.
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
+import babel from '@babel/eslint-parser';
 import css from '@eslint/css';
-import svelteParser from 'svelte-eslint-parser';
-import ts from 'typescript-eslint';
 import { readBlock } from './color.js';
 import { checkMotion, scanClasses, scanColors, scanCss } from './core.js';
+
+// React projects don't have Svelte, and the parser can't load without it.
+const svelteParser = await import('svelte-eslint-parser').catch((error) => {
+	if (error.code === 'ERR_MODULE_NOT_FOUND') return null;
+	throw error;
+});
+
+// Babel reads TypeScript on its own, so any version of TypeScript works, or none.
+/** @param {('jsx' | 'typescript')[]} plugins */
+const syntax = (...plugins) => ({ requireConfigFile: false, babelOptions: { babelrc: false, configFile: false, parserOpts: { plugins } } });
 
 const GSAP_CALLS = new Set(['to', 'from', 'fromTo', 'timeline', 'defaults', 'quickTo', 'move']);
 const NOT_COLORS = new Set(['href', 'src', 'id', 'for', 'querySelector', 'querySelectorAll', 'getElementById', 'closest', 'matches']);
@@ -29,6 +38,7 @@ function themeOf(context) {
 function ownerOf(node) {
 	for (let up = node.parent, depth = 0; up && depth < 3; up = up.parent, depth++) {
 		if (up.type === 'SvelteAttribute') return up.key.name;
+		if (up.type === 'JSXAttribute') return up.name.name;
 		if (up.type === 'CallExpression') return up.callee.property?.name ?? up.callee.name;
 	}
 }
@@ -118,9 +128,10 @@ const rules = Object.fromEntries(Object.keys(plugin.rules).map((name) => [`jig/$
 export default function jig({ theme, ignores = [] } = {}) {
 	const shared = { plugins: { jig: plugin }, settings: { jig: { theme } }, rules };
 	return [
-		{ ignores: ['**/build/**', '**/dist/**', '**/.svelte-kit/**', ...ignores] },
-		{ ...shared, files: ['**/*.{js,ts,jsx,tsx}'], languageOptions: { parser: ts.parser, parserOptions: { ecmaFeatures: { jsx: true } } } },
-		{ ...shared, files: ['**/*.svelte'], languageOptions: { parser: svelteParser, parserOptions: { parser: ts.parser } } },
+		{ ignores: ['**/*.d.ts', '**/build/**', '**/dist/**', '**/.svelte-kit/**', ...ignores] },
+		{ ...shared, files: ['**/*.{js,jsx,tsx}'], languageOptions: { parser: babel, parserOptions: syntax('jsx', 'typescript') } },
+		{ ...shared, files: ['**/*.ts'], languageOptions: { parser: babel, parserOptions: syntax('typescript') } },
+		...(svelteParser ? [{ ...shared, files: ['**/*.svelte'], languageOptions: { parser: svelteParser, parserOptions: { parser: babel, ...syntax('typescript') } } }] : []),
 		{ ...shared, files: ['**/*.css'], plugins: { jig: plugin, css }, language: 'css/css', languageOptions: { tolerant: true } }
 	];
 }

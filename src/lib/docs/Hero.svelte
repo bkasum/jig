@@ -9,7 +9,7 @@
 		<div class="flex flex-col gap-6 lg:col-span-6" {@attach cascade()}>
 			<h1 class="text-7xl font-semibold tracking-tighter text-balance xl:text-8xl">Jig Design System</h1>
 			<p class="text-muted-foreground max-w-lg text-xl text-pretty">
-				In a workshop, a jig is a reusable template: it guides the cut, so anyone you hand it to gets the same result. Jig does that for interfaces. It packs tokens, motion, components and a linter for Svelte, shadcn and GSAP, ready to copy into the next project.
+				In a workshop, a jig is a reusable template: it guides the cut, so anyone you hand it to gets the same result. Jig does that for interfaces. It packs tokens, motion, components and a linter for Svelte or React, ready to copy into the next project.
 			</p>
 		</div>
 		<div class="min-w-0 lg:col-span-6"><Install /></div>

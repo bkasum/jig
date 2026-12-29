@@ -11,3 +11,9 @@ test('registry files are up to date (npm run registry)', () => {
 test('no local import paths leak into the registry', () => {
 	expect(JSON.stringify(build())).not.toMatch(/#lib|\$lib/);
 });
+
+test('Svelte and React ship the same components', () => {
+	const names = Object.keys(build());
+	const react = names.filter((name) => name.startsWith('react/')).map((name) => name.slice(6));
+	expect(react.sort()).toEqual(names.filter((name) => !name.startsWith('react/')).sort());
+});

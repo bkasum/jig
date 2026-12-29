@@ -20,6 +20,3 @@
 	animation: none;
 	z-index: 1;
 }
-.guides [data-slot]:not([data-stage] *) {
-	outline: 1px solid color-mix(in oklch, var(--guide) 70%, transparent);
-}

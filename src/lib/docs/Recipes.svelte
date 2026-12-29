@@ -4,6 +4,7 @@
 	import { Input } from '#lib/components/ui/input/index.js';
 	import { cascade, enter, press, refuse, swap } from '#lib/motion.js';
 	import CopyButton from './CopyButton.svelte';
+	import { look } from './state.svelte.js';
 
 	let run = $state({ enter: 0, cascade: 0 });
 	let count = $state(8);
@@ -11,11 +12,11 @@
 	let field = $state<HTMLElement>()!;
 
 	const recipes = [
-		{ name: 'enter', use: 'One thing arrives', code: '<div {@attach enter()}>' },
-		{ name: 'cascade', use: 'A group arrives in order', code: '<ul {@attach cascade()}>' },
-		{ name: 'press', use: 'Answers a finger or cursor', code: '<div {@attach press}>' },
-		{ name: 'swap', use: 'Replaces a value in place', code: 'swap(node, () => count++)' },
-		{ name: 'refuse', use: 'Says no without a message', code: 'refuse(input)' }
+		{ name: 'enter', use: 'One thing arrives', code: '<div {@attach enter()}>', react: '<div ref={useRecipe(enter())}>' },
+		{ name: 'cascade', use: 'A group arrives in order', code: '<ul {@attach cascade()}>', react: '<ul ref={useRecipe(cascade())}>' },
+		{ name: 'press', use: 'Answers a finger or cursor', code: '<div {@attach press}>', react: '<div ref={useRecipe(press)}>' },
+		{ name: 'swap', use: 'Replaces a value in place', code: 'swap(node, () => count++)', react: 'swap(node, () => setCount((n) => n + 1))' },
+		{ name: 'refuse', use: 'Says no without a message', code: 'refuse(input)', react: 'refuse(input)' }
 	] as const;
 
 	const replay = async (name: 'enter' | 'cascade') => {
@@ -43,7 +44,7 @@
 {/snippet}
 
 <ul class="grid gap-px overflow-hidden rounded-3xl border bg-border sm:grid-cols-2 lg:grid-cols-5">
-	{#each recipes as { name, use, code } (name)}
+	{#each recipes as { name, use, code, react } (name)}
 		<li class="bg-background flex flex-col p-5">
 			<div class="grid h-44 place-items-center">{@render demo(name)}</div>
 			<h4 class="font-semibold">{name}</h4>
@@ -56,7 +57,7 @@
 				{:else if name === 'refuse'}
 					<Button variant="outline" size="sm" onclick={() => refuse(field)}>Submit</Button>
 				{:else}<span></span>{/if}
-				<CopyButton text={code} label="Copy {name}" iconOnly variant="ghost" />
+				<CopyButton text={look.framework === 'react' ? react : code} title="{name} copied" next={name === 'swap' || name === 'refuse' ? 'Call it from an event handler, with the element you want to move.' : 'Put it on the element you want to move. It respects reduced motion.'} label="Copy {name}" iconOnly variant="ghost" />
 			</div>
 		</li>
 	{/each}

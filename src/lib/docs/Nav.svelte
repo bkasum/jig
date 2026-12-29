@@ -1,11 +1,9 @@
 <script lang="ts">
 	import Moon from '@lucide/svelte/icons/moon';
-	import Ruler from '@lucide/svelte/icons/ruler';
 	import Sun from '@lucide/svelte/icons/sun';
 	import { Button } from '#lib/components/ui/button/index.js';
 	import * as Tooltip from '#lib/components/ui/tooltip/index.js';
 	import { REPO } from './site.js';
-	import { look } from './state.svelte.js';
 	import { sweepTheme } from './sweep.js';
 
 	const links = ['Theme', 'Scale', 'Motion', 'Radius', 'Components', 'Linter'];
@@ -13,7 +11,6 @@
 	function onkeydown(event: KeyboardEvent) {
 		const typing = (event.target as HTMLElement).closest('input, textarea, [contenteditable]');
 		if (typing || event.metaKey || event.ctrlKey || event.altKey) return;
-		if (event.key === 'g') look.toggleGuides();
 		if (event.key === 'd') sweepTheme();
 	}
 </script>
@@ -35,15 +32,7 @@
 		<Tooltip.Root>
 			<Tooltip.Trigger>
 				{#snippet child({ props })}
-					<Button {...props} variant="ghost" size="icon" class="aria-pressed:text-guide md:ml-4" aria-pressed={look.guides} aria-label="Show guides" onclick={look.toggleGuides}><Ruler /></Button>
-				{/snippet}
-			</Tooltip.Trigger>
-			<Tooltip.Content>Show guides, or press G</Tooltip.Content>
-		</Tooltip.Root>
-		<Tooltip.Root>
-			<Tooltip.Trigger>
-				{#snippet child({ props })}
-					<Button {...props} variant="ghost" size="icon" aria-label="Switch between light and dark" onclick={sweepTheme}>
+					<Button {...props} variant="ghost" size="icon" class="md:ml-4" aria-label="Switch between light and dark" onclick={sweepTheme}>
 						<Sun class="hidden dark:block" /><Moon class="dark:hidden" />
 					</Button>
 				{/snippet}

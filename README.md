@@ -4,7 +4,7 @@
 
 In a workshop, a jig is a reusable template. It guides the cut, so anyone you hand it to gets the same result, every time.
 
-Jig does that for interfaces. It's a design system for Svelte, shadcn and GSAP that you copy into a project, hand to a teammate or an agent, and repeat. Color, shape and motion live in one CSS file, and a linter rejects anything that isn't in it.
+Jig does that for interfaces. It's a design system for Svelte and React, built on shadcn and GSAP, that you copy into a project, hand to a teammate or an agent, and repeat. Color, shape and motion live in one CSS file, and a linter rejects anything that isn't in it.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/dark.png">
@@ -13,10 +13,17 @@ Jig does that for interfaces. It's a design system for Svelte, shadcn and GSAP t
 
 ## Install
 
-You need a SvelteKit project with shadcn-svelte. If you don't have one, run `npx shadcn-svelte@latest init` first.
+**Svelte** (needs `npx shadcn-svelte@latest init`)
 
 ```sh
 npx shadcn-svelte@latest add https://raw.githubusercontent.com/bkasum/jig/main/registry/all.json
+npm install -D eslint github:bkasum/jig
+```
+
+**React** (needs React 19 and `npx shadcn@latest init`)
+
+```sh
+npx shadcn@latest add https://raw.githubusercontent.com/bkasum/jig/main/registry/react/all.json
 npm install -D eslint github:bkasum/jig
 ```
 
@@ -26,7 +33,7 @@ The first line adds the theme, `motion.js` and the components to your repo, so y
 // eslint.config.js
 import jig from '@bkasum/jig';
 
-export default jig({ theme: 'src/routes/layout.css' });
+export default jig({ theme: 'src/routes/layout.css' }); // or src/index.css, app/globals.css
 ```
 
 **Using a coding agent?** Paste this instead:
@@ -57,7 +64,14 @@ The same tokens work as Tailwind classes and in GSAP.
 <button onclick={(e) => move(e.currentTarget, { y: -4, duration: duration.fast, ease: ease.spring })}>Lift</button>
 ```
 
-Recipes: `enter`, `cascade`, `press`, `swap`, `refuse`. All of them respect reduced motion. `motion.js` is plain JavaScript, so it works without Svelte too.
+```tsx
+import { useRecipe } from "@/hooks/use-recipe"
+import { cascade } from "@/lib/motion"
+
+<ul ref={useRecipe(cascade())}>…</ul>
+```
+
+Recipes: `enter`, `cascade`, `press`, `swap`, `refuse`. All of them respect reduced motion. `motion.js` is plain JavaScript, so it works without a framework too.
 
 ## Change it
 
@@ -70,7 +84,7 @@ npm install
 npm run dev
 ```
 
-Press `D` for light or dark, and `G` to show the guide lines on every component.
+Press `D` for light or dark.
 
 `npm test` checks WCAG AA contrast in both modes, that CSS and GSAP share the same values, and that every rule catches what it should. The repo follows its own rules, except for the samples that are broken on purpose.
 

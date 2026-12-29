@@ -1,0 +1,29 @@
+{
+	"$schema": "https://ui.shadcn.com/schema/registry-item.json",
+	"name": "all",
+	"type": "registry:style",
+	"description": "Jig and every component.",
+	"registryDependencies": [
+		"https://raw.githubusercontent.com/bkasum/jig/main/registry/react/jig.json",
+		"https://raw.githubusercontent.com/bkasum/jig/main/registry/react/accordion.json",
+		"https://raw.githubusercontent.com/bkasum/jig/main/registry/react/avatar.json",
+		"https://raw.githubusercontent.com/bkasum/jig/main/registry/react/badge.json",
+		"https://raw.githubusercontent.com/bkasum/jig/main/registry/react/button.json",
+		"https://raw.githubusercontent.com/bkasum/jig/main/registry/react/card.json",
+		"https://raw.githubusercontent.com/bkasum/jig/main/registry/react/checkbox.json",
+		"https://raw.githubusercontent.com/bkasum/jig/main/registry/react/dialog.json",
+		"https://raw.githubusercontent.com/bkasum/jig/main/registry/react/dropdown-menu.json",
+		"https://raw.githubusercontent.com/bkasum/jig/main/registry/react/input.json",
+		"https://raw.githubusercontent.com/bkasum/jig/main/registry/react/label.json",
+		"https://raw.githubusercontent.com/bkasum/jig/main/registry/react/progress.json",
+		"https://raw.githubusercontent.com/bkasum/jig/main/registry/react/select.json",
+		"https://raw.githubusercontent.com/bkasum/jig/main/registry/react/separator.json",
+		"https://raw.githubusercontent.com/bkasum/jig/main/registry/react/slider.json",
+		"https://raw.githubusercontent.com/bkasum/jig/main/registry/react/sonner.json",
+		"https://raw.githubusercontent.com/bkasum/jig/main/registry/react/switch.json",
+		"https://raw.githubusercontent.com/bkasum/jig/main/registry/react/tabs.json",
+		"https://raw.githubusercontent.com/bkasum/jig/main/registry/react/toggle-group.json",
+		"https://raw.githubusercontent.com/bkasum/jig/main/registry/react/toggle.json",
+		"https://raw.githubusercontent.com/bkasum/jig/main/registry/react/tooltip.json"
+	]
+}

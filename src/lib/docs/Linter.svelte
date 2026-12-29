@@ -8,7 +8,7 @@
 	import { rules, sample } from './samples.js';
 	import Section from './Section.svelte';
 	import { eslintConfig } from './site.js';
-	import { light } from './state.svelte.js';
+	import { light, look } from './state.svelte.js';
 
 	let code = $state(sample);
 	let editor: Editor;
@@ -22,7 +22,7 @@
 
 <Section id="linter" title="Go on, break it." lead="Type a hex code. The editor below runs the same rule engine as the ESLint plugin, and each suggestion is the closest token by eye, measured in OKLab.">
 	<div class="grid gap-6 lg:grid-cols-12">
-		<CodeWindow title="UpgradeCard.svelte" copy={code} class="lg:col-span-7">
+		<CodeWindow title="UpgradeCard.svelte" copy={code} copied={{ title: 'Code copied', next: findings.length ? `It still has ${findings.length} off-system ${findings.length === 1 ? 'value' : 'values'}. Use tokens fixes them.` : 'Every value is a token, so it passes the linter.' }} class="lg:col-span-7">
 			<Editor bind:this={editor} bind:value={code} {findings} />
 		</CodeWindow>
 		<div class="flex min-w-0 flex-col lg:col-span-5 lg:pl-6">
@@ -58,6 +58,6 @@
 				</li>
 			{/each}
 		</ul>
-		<CodeWindow title="eslint.config.js" copy={eslintConfig} class="self-start lg:col-span-5"><CodeLines code={eslintConfig} /></CodeWindow>
+		<CodeWindow title="eslint.config.js" copy={eslintConfig(look.framework)} copied={{ title: 'ESLint config copied', next: 'Paste it into eslint.config.js, then run npx eslint . to check your project.' }} class="self-start lg:col-span-5"><CodeLines code={eslintConfig(look.framework)} /></CodeWindow>
 	</div>
 </Section>

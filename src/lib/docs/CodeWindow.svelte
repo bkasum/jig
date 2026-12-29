@@ -6,6 +6,7 @@
 	let {
 		copy,
 		copyLabel = 'Copy code',
+		copied = { title: 'Code copied', next: 'Paste it into your project.' },
 		title,
 		header,
 		children,
@@ -13,6 +14,7 @@
 	}: {
 		copy?: string;
 		copyLabel?: string;
+		copied?: { title: string; next: string };
 		title?: string;
 		header?: Snippet;
 		children: Snippet;
@@ -30,7 +32,7 @@
 		{/if}
 		{@render header?.()}
 		{#if copy}
-			<CopyButton text={copy} label={copyLabel} iconOnly variant="ghost" class="text-code-muted hover:bg-code-foreground/10 hover:text-code-foreground dark:hover:bg-code-foreground/10 ml-auto" />
+			<CopyButton text={copy} {...copied} label={copyLabel} iconOnly variant="ghost" class="text-code-muted hover:bg-code-foreground/10 hover:text-code-foreground dark:hover:bg-code-foreground/10 ml-auto" />
 		{/if}
 	</figcaption>
 	{@render children()}
