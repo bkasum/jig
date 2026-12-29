@@ -11,8 +11,8 @@
 </script>
 
 <svelte:head>
-	<title>Jig, a design system that holds the line</title>
-	<meta name="description" content="A design system for Svelte, shadcn and GSAP with a linter that rejects anything off the system." />
+	<title>Jig, a reusable design system</title>
+	<meta name="description" content="A reusable design system for Svelte, shadcn and GSAP. Hand it to a teammate or an agent and get the same result." />
 </svelte:head>
 
 <ModeWatcher />

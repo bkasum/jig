@@ -5,6 +5,7 @@
 	import Linter from '#lib/docs/Linter.svelte';
 	import Motion from '#lib/docs/Motion.svelte';
 	import Nav from '#lib/docs/Nav.svelte';
+	import Radius from '#lib/docs/Radius.svelte';
 	import Scale from '#lib/docs/Scale.svelte';
 	import Theme from '#lib/docs/Theme.svelte';
 </script>
@@ -15,6 +16,7 @@
 	<Theme />
 	<Scale />
 	<Motion />
+	<Radius />
 	<Components />
 	<Linter />
 </main>

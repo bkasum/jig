@@ -36,7 +36,7 @@
 	{:else if name === 'press'}
 		<div class="bg-foreground text-background grid h-20 w-36 cursor-pointer place-items-center rounded-2xl font-medium select-none" {@attach press}>Press me</div>
 	{:else if name === 'swap'}
-		<span bind:this={number} class="text-7xl font-semibold tracking-tighter tabular-nums">{count}</span>
+		<span bind:this={number} class="text-7xl font-semibold tracking-tighter">{count}</span>
 	{:else}
 		<div bind:this={field} class="w-44"><Input aria-invalid="true" value="not-an-email" aria-label="Invalid email" /></div>
 	{/if}

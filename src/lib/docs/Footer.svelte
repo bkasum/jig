@@ -6,7 +6,7 @@
 
 <footer class="mt-32 border-t lg:mt-44">
 	<div class="mx-auto flex max-w-7xl flex-col items-start gap-8 px-6 py-24">
-		<h2 class="text-5xl font-semibold tracking-tighter text-balance lg:text-7xl">Hand it to your agent.</h2>
+		<h2 class="text-5xl font-semibold tracking-tighter text-balance lg:text-7xl">Hand it to the next person.</h2>
 		<div class="flex flex-wrap gap-3">
 			<CopyButton text={prompt} label="Copy prompt" size="lg" class="px-5" />
 			<Button variant="outline" size="lg" class="px-5" href={REPO}>Read the source</Button>

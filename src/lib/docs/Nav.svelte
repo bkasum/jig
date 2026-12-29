@@ -8,7 +8,7 @@
 	import { look } from './state.svelte.js';
 	import { sweepTheme } from './sweep.js';
 
-	const links = ['Theme', 'Scale', 'Motion', 'Components', 'Linter'];
+	const links = ['Theme', 'Scale', 'Motion', 'Radius', 'Components', 'Linter'];
 
 	function onkeydown(event: KeyboardEvent) {
 		const typing = (event.target as HTMLElement).closest('input, textarea, [contenteditable]');

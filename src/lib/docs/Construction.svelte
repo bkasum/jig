@@ -17,6 +17,7 @@
 	let holder: HTMLElement;
 	let width = $state(0);
 	let zoom = $state(1);
+	let spot = $state({ x: 0, y: 0 });
 	let drawn = $state({ amount: 0 });
 	let g = $state<Geometry>({ left: 0, right: 0, top: 0, bottom: 0, innerLeft: 0, innerRight: 0, radius: 0, partX: 0, partY: 0, partR: 0 });
 	let sizes = $state<Sizes>({ height: 0, padding: 0, radius: 0 });
@@ -34,6 +35,10 @@
 	async function trace(animate: boolean) {
 		const el = holder?.firstElementChild as HTMLElement | null;
 		if (!el) return;
+		// Browsers snap to whole pixels before scaling, so start from whole pixels.
+		el.style.width = '';
+		el.style.width = `${Math.ceil(el.getBoundingClientRect().width / zoom)}px`;
+		spot = { x: Math.round((stage.clientWidth - el.offsetWidth) / 2), y: Math.round((stage.clientHeight - el.offsetHeight) / 2) };
 		zoom = Math.min((stage.clientWidth * 0.62) / el.offsetWidth, (stage.clientHeight * 0.46) / el.offsetHeight);
 		await tick();
 		const next = measure(stage, el);
@@ -58,6 +63,7 @@
 		});
 		const observer = new ResizeObserver(() => trace(false));
 		observer.observe(stage);
+		observer.observe(holder);
 		return () => observer.disconnect();
 	});
 </script>
@@ -70,8 +76,8 @@
 
 <div class="border-y">
 	<div bind:this={stage} bind:clientWidth={width} class="relative h-96 overflow-hidden lg:h-112" data-stage>
-		<div class="absolute inset-0 grid place-items-center">
-			<div bind:this={holder} style:transform="scale({zoom})">
+		<div class="absolute inset-0">
+			<div bind:this={holder} class="absolute w-max" style:left="{spot.x}px" style:top="{spot.y}px" style:transform="scale({zoom})">
 				{#key current}
 					{#if current === 'Button'}<Button {@attach enter({ y: 0 })} class="border-0 px-4"><ArrowUp />Publish</Button>
 					{:else if current === 'Input'}<Input {@attach enter({ y: 0 })} class="w-44" value="hello@studio.com" aria-label="Example input" />

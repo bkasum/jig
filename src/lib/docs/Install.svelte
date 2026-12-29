@@ -13,9 +13,9 @@
 <Tabs.Root bind:value={current}>
 	<CodeWindow>
 		{#snippet header()}
-			<Tabs.List variant="line" class="-ml-2 min-w-0 shrink justify-start overflow-x-auto [scrollbar-width:none]">
+			<Tabs.List variant="line" class="-ml-2 min-w-0 self-stretch py-0 group-data-horizontal/tabs:h-auto shrink justify-start overflow-x-auto [scrollbar-width:none]">
 				{#each Object.entries(labels) as [value, label] (value)}
-					<Tabs.Trigger {value} class="text-code-muted hover:text-code-foreground data-active:text-code-foreground dark:text-code-muted dark:hover:text-code-foreground dark:data-active:text-code-foreground after:bg-code-foreground flex-none px-2.5 after:bottom-0!">{label}</Tabs.Trigger>
+					<Tabs.Trigger {value} class="text-code-muted hover:text-code-foreground data-active:text-code-foreground dark:text-code-muted dark:hover:text-code-foreground dark:data-active:text-code-foreground after:bg-code-foreground h-full flex-none border-0 px-2.5 after:bottom-0!">{label}</Tabs.Trigger>
 				{/each}
 			</Tabs.List>
 			<CopyButton text={options[current]} label="Copy" size="sm" class="bg-code-foreground text-code hover:bg-code-foreground/85 ml-auto shrink-0 px-3" />
