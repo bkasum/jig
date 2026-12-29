@@ -16,7 +16,7 @@ npx shadcn-svelte@latest add https://raw.githubusercontent.com/bkasum/jig/main/r
 npm install -D eslint github:bkasum/jig
 ```
 
-The first line adds the theme, `motion.js` and the components to your repo, so you own them. The second adds the linter. With bun, use `bunx` and `bun add -d`.
+The first line adds the theme, `motion.js` and the components to your repo, so you own them. It asks before changing your CSS. The second adds the linter. With bun, use `bunx` and `bun add -d`.
 
 ```js
 // eslint.config.js
@@ -27,7 +27,7 @@ export default jig({ theme: 'src/routes/layout.css' });
 
 **Using a coding agent?** Paste this instead:
 
-> Set up https://github.com/bkasum/jig in this project. Follow the Install section of the README, then the rules in AGENTS.md. Fix every lint error with a token, and ask me before adding a new one.
+> Set up https://github.com/bkasum/jig in this project. Commit first, then follow the Install section of the README, adding `-y -o` to the shadcn command so it doesn't wait for a keypress. That replaces the theme values and any shadcn components with the same names, so tell me if I have customized them. Then follow AGENTS.md. Fix every lint error with a token, and ask me before adding a new one.
 
 ## Rules
 
